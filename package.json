@@ -1,0 +1,95 @@
+{
+  "name": "uworksphere-desktop",
+  "productName": "UWorkSphere",
+  "version": "1.0.0",
+  "description": "UWorkSphere desktop app",
+  "homepage": "https://uworksphere.com",
+  "author": {
+    "name": "UWorkSphere",
+    "email": "sales@uworksphere.com"
+  },
+  "private": true,
+  "desktopName": "uworksphere-desktop.desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "com.uworksphere.desktop",
+    "files": [
+      "main.js",
+      "offline.html"
+    ],
+    "artifactName": "${productName}-${os}-${arch}.${ext}",
+    "publish": {
+      "provider": "generic",
+      "url": "https://github.com/ultrakeyitsolutions/UworkpshereDeskTop/releases/latest/download"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "category": "public.app-category.business",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "UWorkSphere uses the microphone for calls and voice notes.",
+        "NSCameraUsageDescription": "UWorkSphere uses the camera for calls."
+      }
+    },
+    "linux": {
+      "syncDesktopName": true,
+      "category": "Office",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

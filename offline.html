@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>UWorkSphere</title>
+<style>
+  body{font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#f8fafc;color:#0f172a;text-align:center}
+  a{display:inline-block;margin-top:12px;padding:10px 20px;border-radius:8px;background:#1d4ed8;color:#fff;text-decoration:none}
+</style>
+<main>
+  <h1>Can't connect</h1>
+  <p>Check your internet connection, then try again.</p>
+  <a id="retry" href="https://uworksphere.com/auth/login">Try again</a>
+</main>
+<script>
+  const url = new URLSearchParams(location.search).get("url");
+  if (url && /^https?:/.test(url)) retry.href = url;
+  addEventListener("online", () => retry.click());
+</script>
+</html>
